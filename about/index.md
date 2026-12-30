@@ -1,9 +1,10 @@
 ---
 layout: default
-title: Home
+title: About
+permalink: /about/
 ---
 
-<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
 
 <h1 class="home-title">Shenton(Shentao) Yan</h1>
 

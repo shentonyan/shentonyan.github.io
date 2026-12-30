@@ -13,7 +13,13 @@ Personal website and blog of Shenton(Shentao) Yan, hosted on GitHub Pages.
 
 ### Edit the homepage
 
-To update the homepage content, edit **[`index.md`](./index.md)**.
+The gallery lives in [`index.html`](./index.html). Edit the project directory in
+[`projects/catalog.js`](./projects/catalog.js), the nine featured captions and
+image positions in [`projects/app.js`](./projects/app.js), and the bilingual
+project details in [`projects/stories.js`](./projects/stories.js).
+The [previous homepage](./about/index.md) is available at [/about/](https://shentonyan.github.io/about/).
+The `pre-gallery-d32eb98` tag preserves the complete site before the gallery.
+
 After you push your changes, GitHub Actions will automatically rebuild and redeploy the site.
 
 ### Write a new blog post
@@ -47,7 +53,9 @@ The site supports **dark / light mode** switching. A 🌙 / ☀️ toggle button
 
 | Path | Description |
 |------|-------------|
-| `index.md` | **Homepage content** – edit this to update the homepage |
+| `index.html` | Gallery homepage |
+| `projects/` | Gallery scripts, styles, project data, assets and licenses |
+| `about/index.md` | Personal profile and original homepage content |
 | `_posts/` | Blog posts (Markdown files) |
 | `_layouts/` | HTML layout templates |
 | `assets/css/style.css` | Site stylesheet (light + dark themes) |

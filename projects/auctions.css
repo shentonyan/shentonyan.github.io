@@ -1,0 +1,134 @@
+.auction-lab {
+  --al-light: color-mix(in srgb, var(--muted) 12%, transparent);
+  --al-foil: color-mix(in srgb, var(--muted) 68%, var(--bg));
+  --al-accent: #27737d;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  padding-block: 8px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme=dark] .auction-lab { --al-accent: #84d5d2 }
+.auction-lab button { color: inherit; background: none; border: none; padding: 0; cursor: pointer; font: inherit }
+.auction-lab .al-head, .auction-lab .al-rules, .auction-lab .al-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.auction-lab .al-head > span, .auction-lab .al-action { color: var(--muted); font-size: 12px }
+.auction-lab .al-rules { padding: 3px; background: var(--al-light); border-radius: 100px; font-size: 12px }
+.auction-lab .al-rules button { padding: 6px 11px; border-radius: inherit; white-space: nowrap }
+.auction-lab .al-rules [aria-pressed="true"] { background: var(--title); color: var(--bg) }
+.auction-lab .al-rules [aria-pressed="false"]:hover { background: var(--al-light) }
+.auction-lab .al-bars {
+  height: 122px;
+  margin: 0 auto;
+  padding: 26px 0 23px;
+  display: flex;
+  justify-content: center;
+  gap: 3%;
+}
+.auction-lab .al-bid { position: relative; display: flex; justify-content: center; align-items: end; flex: 1; max-width: 56px }
+.auction-lab .al-bid[hidden] { display: none }
+.auction-lab .al-track { width: 78%; position: relative; border-radius: 5px 5px 2px 2px; background: var(--al-light) }
+.auction-lab .al-fill {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(0deg, var(--al-light), var(--al-foil));
+  border-radius: inherit;
+  transition: height .28s ease;
+}
+.auction-lab .al-fill span { color: var(--title); position: absolute; bottom: calc(100% + 1px); left: 50%; transform: translateX(-50%); font-size: 12px }
+.auction-lab .al-id { position: absolute; bottom: -20px; font-size: 11px }
+.auction-lab .al-win .al-fill { background: linear-gradient(0deg,color-mix(in srgb,var(--al-accent) 25%,transparent),var(--al-accent)) }
+.auction-lab .al-win .al-fill span, .auction-lab .al-win .al-id { color: var(--al-accent); font-weight: 650 }
+.auction-lab .al-scale { gap: 15px; margin: 8px auto 6px; max-width: 350px }
+.auction-lab .al-scale span { min-width: 78px; text-align: left; white-space: nowrap }
+.auction-lab .al-scale b { margin-left: 4px; font-weight: 600; color: var(--title) }
+.auction-lab input[type="range"] {
+  margin: 0;
+  padding: 0;
+  height: 30px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  appearance: none;
+  background: linear-gradient(var(--line), var(--line)) center/100% 3px no-repeat;
+}
+.auction-lab input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  background: var(--al-accent);
+  border-radius: 50%;
+}
+.auction-lab input[type="range"]::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border: none;
+  background: var(--al-accent);
+  border-radius: 50%;
+}
+.auction-lab .al-result { font-size: 13px; font-weight: 500; text-align: center; color: var(--title) }
+.auction-lab .al-mail {
+  display: flex;
+  position: relative;
+  gap: 7%;
+  width: 100%;
+  height: 122px;
+  padding-bottom: 25px;
+  align-items: end;
+  justify-content: center;
+}
+.auction-lab .al-envelope {
+  position: relative;
+  display: block;
+  width: min(32%, 94px);
+  height: 50px;
+  border-radius: 5px;
+  background: var(--al-foil);
+  transition: background-color .25s;
+}
+.auction-lab .al-envelope.al-win { background: var(--al-accent) }
+.auction-lab .al-paper {
+  position: absolute;
+  inset: 3px 7% 1px;
+  color: var(--title);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding-top: 4px;
+  background: var(--bg);
+  font-size: 17px;
+  font-weight: 550;
+  transform: translateY(-30px);
+  transition: transform .32s cubic-bezier(.2,.7,.3,1);
+}
+.auction-lab .al-fold {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: polygon(0 0, 50% 39%, 100% 0, 100% 100%, 0 100%);
+  padding-top: 24px;
+  background: linear-gradient(125deg,#fff2,transparent 45%,#0001),var(--al-foil);
+  color: var(--title);
+  font-size: 12px;
+  font-weight: 650;
+}
+.auction-lab .al-win .al-fold { background-color: var(--al-accent); color: var(--bg) }
+.auction-lab .al-closed .al-paper { transform: translateY(0) }
+.auction-lab .al-closed .al-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #fff7, transparent), var(--al-foil);
+  clip-path: polygon(0 0, 100% 0, 50% 44%);
+  border-radius: inherit;
+}
+.auction-lab .al-action { position: absolute; bottom: 0 }
+.auction-lab .al-mail:hover .al-action { color: var(--title) }
+html.still .auction-lab * { transition: none }
+@media (prefers-reduced-motion: reduce) { .auction-lab * { transition: none } }

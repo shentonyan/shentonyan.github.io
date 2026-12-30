@@ -1,0 +1,117 @@
+.route-lab {
+  --rt-wall: #f1f1f1;
+  --rt-floor: #d1d1d1;
+  --rt-paper: var(--bg, #fff);
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
+  line-height: 1.35;
+  color: var(--title, #212121);
+  text-align: start;
+  container-type: inline-size;
+}
+.route-lab:where(html[data-theme="dark"] *) {
+  --rt-wall: #202020;
+  --rt-floor: #363636;
+  --rt-paper: var(--bg, #111);
+  color: var(--title, #f0f0f0);
+}
+.route-lab .rt-scene {
+  height: 166px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--rt-paper);
+  isolation: isolate;
+}
+.route-lab .rt-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+.route-lab .rt-choice { display: none; }
+.route-lab .rt-choice.rt-on { display: inline; }
+.route-lab .rt-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-radius: 9px;
+  padding: 3px;
+}
+.route-lab .rt-controls button {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink, inherit);
+  font: inherit;
+  font-size: clamp(11px, 3.8cqw, 13px);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 1;
+  touch-action: manipulation;
+}
+.route-lab .rt-controls button:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.route-lab .rt-controls button[aria-pressed="true"] {
+  background: var(--title, #202020);
+  color: var(--rt-paper);
+}
+.route-lab .rt-controls button:focus-visible {
+  outline: 1.5px solid var(--title, currentColor);
+  outline-offset: 2px;
+}
+.route-lab .rt-note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--muted, #777);
+  font-size: clamp(11px, 3.8cqw, 12px);
+  padding: 0 3px;
+}
+.route-lab .rt-note output {
+  color: var(--ink, inherit);
+  font: inherit;
+  text-align: end;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-lab:not(:where(html.still *)) .rt-on .rt-drone {
+    animation: route-lab-flight .95s cubic-bezier(.4, 0, .18, 1) backwards;
+  }
+  .route-lab:not(:where(html.still *)) .rt-on .rt-ride {
+    animation: route-lab-ride .65s ease backwards;
+    stroke-dasharray: 1;
+  }
+  .route-lab:not(:where(html.still *)) .rt-on .rt-bike {
+    animation: route-lab-pin .3s ease .15s backwards;
+  }
+}
+@keyframes route-lab-flight {
+  0% { transform: translate(var(--rt-x), 58px) scale(1.15); }
+  55% { transform: translate(calc(var(--rt-x) * .2), 31px) rotate(var(--rt-bank)); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes route-lab-ride {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes route-lab-pin {
+  from { opacity: 0; transform: translateY(-27px); }
+  to { opacity: 1; transform: translateY(-20px); }
+}
